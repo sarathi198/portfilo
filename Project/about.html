@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Sarathi Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            body: ['"IBM Plex Sans"', 'sans-serif']
+          },
+          colors: {
+            sand: '#e0f2fe',
+            clay: '#0284c7',
+            pine: '#0c4a6e',
+            night: '#0a1628'
+          },
+          boxShadow: {
+            card: '0 14px 40px rgba(12, 74, 110, 0.20)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    body {
+      background: linear-gradient(-45deg, #e0f2fe, #bae6fd, #7dd3fc, #38bdf8, #0ea5e9, #bae6fd) !important;
+      background-size: 400% 400% !important;
+      animation: gradientShift 10s ease infinite;
+    }
+  </style>
+</head>
+<body class="font-body bg-sand text-night antialiased min-h-screen flex flex-col">
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute inset-0 bg-transparent"></div>
+    <svg class="absolute inset-0 h-full w-full opacity-20" aria-hidden="true">
+      <defs>
+        <pattern id="geo-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+          <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#0c4a6e" stroke-width="0.55" />
+          <circle cx="0" cy="0" r="1.1" fill="#0284c7" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#geo-grid)" />
+    </svg>
+  </div>
+  <header class="sticky top-0 z-20 border-b border-pine/20 bg-white/20 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <h1 class="font-display text-xl tracking-wide text-pine">Sarathi</h1>
+      <ul class="flex flex-wrap items-center gap-3 text-sm font-medium text-pine md:gap-5">
+        <li><a href="index.html" class="hover:text-clay">Home</a></li>
+        <li class="relative">
+          <button id="about-btn" onclick="toggleAbout(event)" class="text-clay">About</button>
+          <ul id="about-dd" class="absolute left-0 top-full mt-1 hidden min-w-[140px] rounded-xl border border-pine/20 bg-white shadow-lg z-30">
+            <li><button type="button" onclick="showTab('skills'); document.getElementById('about-dd').classList.add('hidden');" class="block w-full px-4 py-2 text-left hover:bg-sand hover:text-clay rounded-t-xl">Skills</button></li>
+            <li><button type="button" onclick="showTab('education'); document.getElementById('about-dd').classList.add('hidden');" class="block w-full px-4 py-2 text-left hover:bg-sand hover:text-clay rounded-b-xl">Education</button></li>
+          </ul>
+        </li>
+        <li><a href="projects.html" class="hover:text-clay">Projects</a></li>
+        <li><a href="contact.html" class="hover:text-clay">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="flex-1 mx-auto max-w-5xl px-6 py-14">
+
+    <!-- Tab Buttons -->
+    <div class="flex flex-wrap gap-3 border-b border-pine/20 pb-4">
+      <button onclick="showTab('career')" id="tab-career"
+        class="tab-btn rounded-lg bg-pine px-5 py-2 text-sm font-semibold text-sand">About Me</button>
+      <button onclick="showTab('skills')" id="tab-skills"
+        class="tab-btn rounded-lg border border-pine/20 bg-white px-5 py-2 text-sm font-semibold text-pine hover:bg-pine hover:text-sand">Skills</button>
+      <button onclick="showTab('education')" id="tab-education"
+        class="tab-btn rounded-lg border border-pine/20 bg-white px-5 py-2 text-sm font-semibold text-pine hover:bg-pine hover:text-sand">Education</button>
+    </div>
+
+    <!-- Career Objective Tab -->
+    <div id="panel-career" class="tab-panel mt-8">
+      <section class="rounded-2xl border border-pine/20 bg-white/75 p-8 shadow-card">
+        <h2 class="font-display text-4xl text-pine">About Me</h2>
+        <p class="mt-5 leading-relaxed text-night/80">I am a computer science student. I am learning web development and programming. I know basic HTML, CSS, Tailwind CSS, and Python.</p>
+      </section>
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <article class="rounded-2xl border border-pine/20 bg-white/75 p-6 shadow-card">
+          <h3 class="font-display text-2xl text-pine">Leadership</h3>
+          <ul class="mt-4 space-y-2 text-night/80">
+            <li>ISTE Member (KEC)</li>
+          </ul>
+        </article>
+        <article class="rounded-2xl border border-pine/20 bg-white/75 p-6 shadow-card">
+          <h3 class="font-display text-2xl text-pine">Soft Skills</h3>
+          <ul class="mt-4 space-y-2 text-night/80">
+            <li>Good communication skills</li>
+            <li>Quick learner with problem-solving mindset</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <!-- Skills Tab -->
+    <div id="panel-skills" class="tab-panel mt-8 hidden">
+      <h2 class="font-display text-3xl text-pine">Skills</h2>
+      <div class="mt-5 overflow-hidden rounded-2xl border border-pine/20 bg-white/80 shadow-card">
+        <img
+          src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1800&q=80"
+          alt="Programming and coding skills"
+          class="h-48 w-full object-cover"
+        />
+      </div>
+      <div class="mt-5 grid gap-5 md:grid-cols-2">
+        <article class="rounded-2xl border border-pine/20 bg-white/75 p-6 shadow-card">
+          <h3 class="text-xl font-semibold text-pine">Technical Skills</h3>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <span class="rounded-full border border-pine/20 bg-white px-4 py-2 text-sm">C</span>
+            <span class="rounded-full border border-pine/20 bg-white px-4 py-2 text-sm">C++</span>
+            <span class="rounded-full border border-pine/20 bg-white px-4 py-2 text-sm">Java</span>
+            <span class="rounded-full border border-pine/20 bg-white px-4 py-2 text-sm">Web Development</span>
+            <span class="rounded-full border border-pine/20 bg-white px-4 py-2 text-sm">MySQL</span>
+          </div>
+        </article>
+        <article class="rounded-2xl border border-pine/20 bg-white/75 p-6 shadow-card">
+          <h3 class="text-xl font-semibold text-pine">Core Concepts</h3>
+          <ul class="mt-4 space-y-2 text-night/80">
+            <li>Object Oriented Programming (OOP)</li>
+            <li>Basic Data Structures</li>
+            <li>Web Development</li>
+            <li>Database Management (MySQL)</li>
+          </ul>
+        </article>
+        <article class="rounded-2xl border border-pine/20 bg-white/75 p-6 shadow-card">
+          <h3 class="text-xl font-semibold text-pine">Area of Interest</h3>
+          <ul class="mt-4 space-y-2 text-night/80">
+            <li>Web Development</li>
+            <li>Database Management (MySQL)</li>
+          </ul>
+        </article>
+        <article class="rounded-2xl border border-pine/20 bg-white/75 p-6 shadow-card">
+          <h3 class="text-xl font-semibold text-pine">Languages</h3>
+          <ul class="mt-4 space-y-2 text-night/80">
+            <li>English</li>
+            <li>Tamil</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <!-- Education Tab -->
+    <div id="panel-education" class="tab-panel mt-8 hidden">
+      <h2 class="font-display text-3xl text-pine">Education</h2>
+
+      <section class="mt-5 overflow-hidden rounded-2xl border border-pine/20 bg-white/80 shadow-card">
+        <img
+          src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1800&q=80"
+          alt="Academic and campus life"
+          class="h-48 w-full object-cover"
+        />
+        <div class="p-5">
+          <p class="text-sm leading-relaxed text-night/75">
+            My education combines academic fundamentals with practical project experience in software systems and application development.
+          </p>
+        </div>
+      </section>
+
+      <div class="mt-5 grid gap-5 md:grid-cols-3">
+        <article class="rounded-2xl border border-pine/20 bg-white/75 p-6 shadow-card">
+          <p class="text-sm font-semibold text-clay">2024 - 2029</p>
+          <h3 class="mt-2 text-xl font-bold text-pine">MSc (Software Systems)</h3>
+          <p class="mt-2 text-night/80">Kongu Engineering College, Perundurai - 638060</p>
+          <p class="mt-2 text-sm text-night/70">Focus: OOP, Data Structures, DBMS, Project Development</p>
+        </article>
+        <article class="rounded-2xl border border-pine/20 bg-white/75 p-6 shadow-card">
+          <p class="text-sm font-semibold text-clay">Completed in 2024</p>
+          <h3 class="mt-2 text-xl font-bold text-pine">HSC</h3>
+          <p class="mt-2 text-night/80">Vivekananda Vidalaya Matric Hr Sec School - Muthur</p>
+          <p class="text-sm text-night/70">Score: 75% | Higher Secondary</p>
+        </article>
+        <article class="rounded-2xl border border-pine/20 bg-white/75 p-6 shadow-card">
+          <p class="text-sm font-semibold text-clay">Completed in 2022</p>
+          <h3 class="mt-2 text-xl font-bold text-pine">SSLC</h3>
+          <p class="mt-2 text-night/80">Vivekananda Vidalaya Matric Hr Sec School - Muthur</p>
+          <p class="text-sm text-night/70">Score: 76% | State Board</p>
+        </article>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="mt-12 border-t border-pine/20 bg-pine py-6 text-center text-sm text-sand">
+    <p>Thank you for visiting my portfolio | &copy; 2026 Sarathi K</p>
+  </footer>
+
+  <script>
+    function toggleAbout(e) {
+      e.stopPropagation();
+      document.getElementById('about-dd').classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', function() {
+      const dd = document.getElementById('about-dd');
+      if (dd) dd.classList.add('hidden');
+    });
+
+function showTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-pine', 'text-sand');
+        b.classList.add('border', 'border-pine/20', 'bg-white', 'text-pine');
+      });
+      document.getElementById('panel-' + name).classList.remove('hidden');
+      const activeBtn = document.getElementById('tab-' + name);
+      activeBtn.classList.add('bg-pine', 'text-sand');
+      activeBtn.classList.remove('border', 'border-pine/20', 'bg-white', 'text-pine');
+      window.location.hash = name;
+    }
+
+    // Auto-open tab from URL hash
+    const hash = window.location.hash.replace('#', '');
+    if (hash === 'skills' || hash === 'education' || hash === 'career') {
+      showTab(hash);
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Education | Sarathi Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            body: ['"IBM Plex Sans"', 'sans-serif']
+          },
+          colors: {
+            sand: '#e0f2fe',
+            clay: '#0284c7',
+            pine: '#0c4a6e',
+            night: '#0a1628'
+          },
+          boxShadow: {
+            card: '0 14px 40px rgba(12, 74, 110, 0.20)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    body {
+      background: linear-gradient(-45deg, #e0f2fe, #bae6fd, #7dd3fc, #38bdf8, #0ea5e9, #bae6fd) !important;
+      background-size: 400% 400% !important;
+      animation: gradientShift 10s ease infinite;
+    }
+  </style>
+</head>
+<body class="font-body bg-sand text-night antialiased min-h-screen flex flex-col">
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute inset-0 bg-transparent"></div>
+    <svg class="absolute inset-0 h-full w-full opacity-20" aria-hidden="true">
+      <defs>
+        <pattern id="geo-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+          <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#0c4a6e" stroke-width="0.55" />
+          <circle cx="0" cy="0" r="1.1" fill="#0284c7" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#geo-grid)" />
+    </svg>
+  </div>
+  <header class="sticky top-0 z-20 border-b border-pine/20 bg-white/20 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <h1 class="font-display text-xl tracking-wide text-pine">Sarathi</h1>
+      <ul class="flex flex-wrap items-center gap-3 text-sm font-medium text-pine md:gap-5">
+        <li><a href="index.html" class="hover:text-clay">Home</a></li>
+        <li class="relative">
+          <button id="about-btn" onclick="toggleAbout(event)" class="hover:text-clay">About</button>
+          <ul id="about-dd" class="absolute left-0 top-full mt-1 hidden min-w-[140px] rounded-xl border border-pine/20 bg-white shadow-lg z-30">
+            <li><a href="about.html#skills" class="block px-4 py-2 hover:bg-sand hover:text-clay rounded-t-xl">Skills</a></li>
+            <li><a href="about.html#education" class="block px-4 py-2 hover:bg-sand hover:text-clay rounded-b-xl">Education</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html" class="hover:text-clay">Projects</a></li>
+        <li><a href="contact.html" class="hover:text-clay">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="flex-1 mx-auto max-w-6xl px-6 py-14">
+    <h2 class="font-display text-4xl text-pine">Education</h2>
+
+    <section class="mt-6 overflow-hidden rounded-2xl border border-pine/20 bg-white/80 shadow-card">
+      <img
+        src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1800&q=80"
+        alt="Education and campus environment"
+        class="h-56 w-full object-cover"
+      />
+      <div class="p-6">
+        <p class="text-sm leading-relaxed text-night/75">
+          My academic journey is focused on software systems, problem solving, and practical application development. Each level of education strengthened my technical foundation and communication skills.
+        </p>
+      </div>
+    </section>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      <article class="rounded-2xl border border-pine/20 bg-white/75 p-6 shadow-card">
+        <p class="text-sm font-semibold text-clay">2024 - 2029</p>
+        <h3 class="mt-2 text-xl font-bold text-pine">MSc (Software Systems)</h3>
+        <p class="mt-2 text-night/80">Kongu Engineering College, Perundurai - 638060</p>
+        <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-night/70">
+          <li>Current focus: Software development and system design</li>
+          <li>Core subjects: OOP, Data Structures, Database Systems</li>
+          <li>Hands-on academic projects in Java and MySQL</li>
+        </ul>
+      </article>
+      <article class="rounded-2xl border border-pine/20 bg-white/75 p-6 shadow-card">
+        <p class="text-sm font-semibold text-clay">Completed in 2024</p>
+        <h3 class="mt-2 text-xl font-bold text-pine">HSC</h3>
+        <p class="mt-2 text-night/80">Vivekananda Vidalaya Matric Hr Sec School - Muthur</p>
+        <p class="text-sm text-night/70">Score: 75% | Stream: Higher Secondary</p>
+        <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-night/70">
+          <li>Built strong fundamentals in mathematics and logic</li>
+          <li>Improved communication and presentation skills</li>
+        </ul>
+      </article>
+      <article class="rounded-2xl border border-pine/20 bg-white/75 p-6 shadow-card">
+        <p class="text-sm font-semibold text-clay">Completed in 2022</p>
+        <h3 class="mt-2 text-xl font-bold text-pine">SSLC</h3>
+        <p class="mt-2 text-night/80">Vivekananda Vidalaya Matric Hr Sec School - Muthur</p>
+        <p class="text-sm text-night/70">Score: 76% | Board: State Board</p>
+        <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-night/70">
+          <li>Developed discipline and consistent learning habits</li>
+          <li>Participated actively in school-level activities</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="mt-12 border-t border-pine/20 bg-pine py-6 text-center text-sm text-sand">
+    <p>Thank you for visiting my portfolio | &copy; 2026 Sarathi K</p>
+  </footer>
+
+  <script>
+    function toggleAbout(e) {
+      e.stopPropagation();
+      document.getElementById('about-dd').classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', function() {
+      const dd = document.getElementById('about-dd');
+      if (dd) dd.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

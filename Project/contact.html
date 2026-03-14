@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Sarathi Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            body: ['"IBM Plex Sans"', 'sans-serif']
+          },
+          colors: {
+            sand: '#e0f2fe',
+            clay: '#0284c7',
+            pine: '#0c4a6e',
+            night: '#0a1628'
+          },
+          boxShadow: {
+            card: '0 14px 40px rgba(12, 74, 110, 0.20)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    body {
+      background: linear-gradient(-45deg, #e0f2fe, #bae6fd, #7dd3fc, #38bdf8, #0ea5e9, #bae6fd) !important;
+      background-size: 400% 400% !important;
+      animation: gradientShift 10s ease infinite;
+    }
+  </style>
+</head>
+<body class="font-body bg-sand text-night antialiased min-h-screen flex flex-col">
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute inset-0 bg-transparent"></div>
+    <svg class="absolute inset-0 h-full w-full opacity-20" aria-hidden="true">
+      <defs>
+        <pattern id="geo-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+          <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#0c4a6e" stroke-width="0.55" />
+          <circle cx="0" cy="0" r="1.1" fill="#0284c7" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#geo-grid)" />
+    </svg>
+  </div>
+  <header class="sticky top-0 z-20 border-b border-pine/20 bg-white/20 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <h1 class="font-display text-xl tracking-wide text-pine">Sarathi</h1>
+      <ul class="flex flex-wrap items-center gap-3 text-sm font-medium text-pine md:gap-5">
+        <li><a href="index.html" class="hover:text-clay">Home</a></li>
+        <li class="relative">
+          <button id="about-btn" onclick="toggleAbout(event)" class="hover:text-clay">About</button>
+          <ul id="about-dd" class="absolute left-0 top-full mt-1 hidden min-w-[140px] rounded-xl border border-pine/20 bg-white shadow-lg z-30">
+            <li><a href="about.html#skills" class="block px-4 py-2 hover:bg-sand hover:text-clay rounded-t-xl">Skills</a></li>
+            <li><a href="about.html#education" class="block px-4 py-2 hover:bg-sand hover:text-clay rounded-b-xl">Education</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html" class="hover:text-clay">Projects</a></li>
+        <li><a href="contact.html" class="text-clay">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="flex-1 mx-auto max-w-6xl px-6 py-14">
+    <section class="overflow-hidden rounded-2xl border border-pine/20 bg-white/80 shadow-card">
+      <div class="grid md:grid-cols-3">
+        <aside class="bg-[#0f1a35] p-8 text-slate-100 md:col-span-1">
+          <p class="text-sm font-semibold tracking-wide text-slate-300">CONTACT</p>
+          <h2 class="mt-2 font-display text-5xl leading-none text-white">Get In <span class="text-indigo-400">Touch</span></h2>
+          <p class="mt-6 leading-relaxed text-slate-300">
+            Reach out for internships, project collaboration, or software development opportunities.
+          </p>
+
+          <div class="mt-8 space-y-5 text-sm text-slate-200">
+            <p>
+              Sakkarapalayam,<br />
+              Muthur - 638105
+            </p>
+            <p>Phone: 9025792589</p>
+            <p>Email: sarathik686@gmail.com</p>
+            <p>Available: 24/7</p>
+          </div>
+        </aside>
+
+        <form class="p-8 md:col-span-2">
+          <div class="grid gap-5 md:grid-cols-2">
+            <label class="text-xs font-bold tracking-wide text-night/80">FIRST NAME
+              <input type="text" placeholder="Sarathi" class="mt-2 w-full rounded-md border border-pine/20 bg-slate-100 px-4 py-3 text-sm outline-none ring-indigo-300 focus:ring" />
+            </label>
+            <label class="text-xs font-bold tracking-wide text-night/80">LAST NAME
+              <input type="text" placeholder="K" class="mt-2 w-full rounded-md border border-pine/20 bg-slate-100 px-4 py-3 text-sm outline-none ring-indigo-300 focus:ring" />
+            </label>
+          </div>
+
+          <label class="mt-5 block text-xs font-bold tracking-wide text-night/80">EMAIL ADDRESS
+            <input type="email" placeholder="sarathik686@gmail.com" class="mt-2 w-full rounded-md border border-pine/20 bg-slate-100 px-4 py-3 text-sm outline-none ring-indigo-300 focus:ring" />
+          </label>
+
+          <label class="mt-5 block text-xs font-bold tracking-wide text-night/80">YOUR MESSAGE
+            <textarea rows="8" placeholder="Write your message here" class="mt-2 w-full rounded-md border border-pine/20 bg-slate-100 px-4 py-3 text-sm outline-none ring-indigo-300 focus:ring"></textarea>
+          </label>
+
+          <div class="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <label class="flex items-center gap-2 text-sm text-night/70">
+              <input type="checkbox" class="h-4 w-4 rounded border-pine/30 text-indigo-600 focus:ring-indigo-500" />
+              Send me your newsletter
+            </label>
+            <button type="button" class="rounded-md bg-indigo-600 px-8 py-3 font-semibold text-white transition hover:bg-indigo-700">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-12 border-t border-pine/20 bg-pine py-6 text-center text-sm text-sand">
+    <p>Thank you for visiting my portfolio | &copy; 2026 Sarathi K</p>
+  </footer>
+
+  <script>
+    function toggleAbout(e) {
+      e.stopPropagation();
+      document.getElementById('about-dd').classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', function() {
+      const dd = document.getElementById('about-dd');
+      if (dd) dd.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

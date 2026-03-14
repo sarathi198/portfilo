@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Sarathi Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            body: ['"IBM Plex Sans"', 'sans-serif']
+          },
+          colors: {
+            sand: '#e0f2fe',
+            clay: '#0284c7',
+            pine: '#0c4a6e',
+            night: '#0a1628'
+          },
+          boxShadow: {
+            card: '0 14px 40px rgba(12, 74, 110, 0.20)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    body {
+      background: linear-gradient(-45deg, #e0f2fe, #bae6fd, #7dd3fc, #38bdf8, #0ea5e9, #bae6fd) !important;
+      background-size: 400% 400% !important;
+      animation: gradientShift 10s ease infinite;
+    }
+  </style>
+</head>
+<body class="font-body bg-sand text-night antialiased min-h-screen flex flex-col">
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute inset-0 bg-transparent"></div>
+    <svg class="absolute inset-0 h-full w-full opacity-20" aria-hidden="true">
+      <defs>
+        <pattern id="geo-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+          <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#0c4a6e" stroke-width="0.55" />
+          <circle cx="0" cy="0" r="1.1" fill="#0284c7" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#geo-grid)" />
+    </svg>
+  </div>
+  <header class="sticky top-0 z-20 border-b border-pine/20 bg-white/20 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <h1 class="font-display text-xl tracking-wide text-pine">Sarathi</h1>
+      <ul class="flex flex-wrap items-center gap-3 text-sm font-medium text-pine md:gap-5">
+        <li><a href="index.html" class="hover:text-clay">Home</a></li>
+        <li class="relative">
+          <button id="about-btn" onclick="toggleAbout(event)" class="hover:text-clay">About</button>
+          <ul id="about-dd" class="absolute left-0 top-full mt-1 hidden min-w-[140px] rounded-xl border border-pine/20 bg-white shadow-lg z-30">
+            <li><a href="about.html#skills" class="block px-4 py-2 hover:bg-sand hover:text-clay rounded-t-xl">Skills</a></li>
+            <li><a href="about.html#education" class="block px-4 py-2 hover:bg-sand hover:text-clay rounded-b-xl">Education</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html" class="text-clay">Projects</a></li>
+        <li><a href="contact.html" class="hover:text-clay">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="flex-1 mx-auto max-w-6xl px-6 py-14">
+    <h2 class="font-display text-4xl text-pine">Academic Projects</h2>
+    <p class="mt-2 text-night/60 text-sm">Projects built during MSc — Kongu Engineering College</p>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <article class="overflow-hidden rounded-2xl border border-pine/20 bg-white/80 shadow-card">
+        <img
+          src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80"
+          alt="Habit tracker app dashboard"
+          class="h-48 w-full object-cover"
+        />
+        <div class="p-6">
+          <h3 class="text-2xl font-bold text-pine">Gamified Habit Tracker</h3>
+          <p class="mt-3 text-sm leading-relaxed text-night/75">
+            A productivity-focused habit app designed to improve consistency through game mechanics. Users create daily habits,
+            earn points for completion, unlock levels, and view streak-based progress.
+          </p>
+          <ul class="mt-4 list-disc space-y-1 pl-5 text-sm text-night/75">
+            <li>Daily habit creation and completion tracking</li>
+            <li>Reward points and level-up system</li>
+            <li>Progress dashboard for streak monitoring</li>
+            <li>Simple UI to keep users focused</li>
+          </ul>
+          <p class="mt-5 text-sm font-semibold text-pine">Technologies Used</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <span class="rounded-full border border-pine/20 bg-sand px-3 py-1 text-xs">Java</span>
+            <span class="rounded-full border border-pine/20 bg-sand px-3 py-1 text-xs">OOP Concepts</span>
+            <span class="rounded-full border border-pine/20 bg-sand px-3 py-1 text-xs">MySQL</span>
+            <span class="rounded-full border border-pine/20 bg-sand px-3 py-1 text-xs">UI/UX Design</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="overflow-hidden rounded-2xl border border-pine/20 bg-white/80 shadow-card">
+        <img
+          src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80"
+          alt="Expense tracking and budgeting dashboard"
+          class="h-48 w-full object-cover"
+        />
+        <div class="p-6">
+          <h3 class="text-2xl font-bold text-pine">Personal Expenses Tracker</h3>
+          <p class="mt-3 text-sm leading-relaxed text-night/75">
+            A finance management project that helps users record income and expenses, categorize spending, and analyze monthly
+            financial patterns for better budgeting decisions.
+          </p>
+          <ul class="mt-4 list-disc space-y-1 pl-5 text-sm text-night/75">
+            <li>Add, edit, and delete transactions</li>
+            <li>Category-based expense management</li>
+            <li>Income vs expense visual reports</li>
+            <li>Monthly summary for quick decision making</li>
+          </ul>
+          <p class="mt-5 text-sm font-semibold text-pine">Technologies Used</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <span class="rounded-full border border-pine/20 bg-sand px-3 py-1 text-xs">Java</span>
+            <span class="rounded-full border border-pine/20 bg-sand px-3 py-1 text-xs">MySQL</span>
+            <span class="rounded-full border border-pine/20 bg-sand px-3 py-1 text-xs">Data Visualization</span>
+            <span class="rounded-full border border-pine/20 bg-sand px-3 py-1 text-xs">CRUD Operations</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="mt-12 border-t border-pine/20 bg-pine py-6 text-center text-sm text-sand">
+    <p>Thank you for visiting my portfolio | &copy; 2026 Sarathi K</p>
+  </footer>
+
+  <script>
+    function toggleAbout(e) {
+      e.stopPropagation();
+      document.getElementById('about-dd').classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', function() {
+      const dd = document.getElementById('about-dd');
+      if (dd) dd.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
